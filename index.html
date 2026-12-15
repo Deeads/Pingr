@@ -247,7 +247,7 @@
         <a href="./privacy.html">Privacy Policy</a> and <a href="./terms.html">Terms</a>.</span></label>
       <div class="err" id="phone-err"></div>
       <button class="cta" id="sendcode-btn" onclick="sendCode()" disabled>Yes, text me reminders →</button>
-      <div class="fieldnote">We'll text a 6-digit code to confirm it's really your number.</div>
+      <div class="fieldnote">We'll text a 6-digit code to confirm it's really your number. US phone numbers only.</div>
     </div>
 
     <!-- STEP 2: verify the code they were just texted -->
@@ -428,7 +428,17 @@ const APP_KEY  = "foiefjoejfownfowifowijfwoijefe";
 let pendingPhone = null;
 
 document.getElementById("phone").addEventListener("input", e=>{
-  let d = e.target.value.replace(/\D/g,"");
+  const raw = e.target.value.trim();
+  // A pasted non-US "+CC" number must NOT be truncated to 10 digits: "+44 7911
+  // 123456" -> "4479111234" looks like a US number (447 is an Illinois area
+  // code) and we'd text a stranger. Clear it and say why. The server also
+  // rejects non-US numbers (phone_region.py); this just catches it early.
+  if (/^\+[02-9]/.test(raw)) {   // "+" alone or "+1…" still allowed while typing
+    e.target.value = "";
+    setErr("phone-err", "Pingr only works with US phone numbers right now.");
+    return;
+  }
+  let d = raw.replace(/\D/g,"");
   // people often type/autofill a leading "1" (US country code) out of habit —
   // strip it before taking the 10 significant digits, or "1-704-..." becomes
   // area code "170" instead of "704".
@@ -480,7 +490,10 @@ async function sendCode(){
     document.getElementById("fstep-otp").classList.add("show");
     document.getElementById("otpcode").focus();
   } catch (e) {
-    setErr("phone-err", e.message.includes("Too many") ? e.message : "Couldn't send a code — check the number and try again.");
+    const msg = e.message.includes("Too many") ? e.message
+              : /us phone/i.test(e.message) ? "Pingr only works with US phone numbers right now."
+              : "Couldn't send a code — check the number and try again.";
+    setErr("phone-err", msg);
   } finally {
     setBusy("sendcode-btn", false);
     syncConsent();   // setBusy re-enables unconditionally; the consent gate wins
