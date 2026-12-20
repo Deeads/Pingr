@@ -67,6 +67,15 @@
   the messages you send and to generate the logs, responses, and estimates described above. The
   content of the messages you send to Pingr is processed by these systems in order to provide the
   service.</p>
+  <p><strong>Meal photos.</strong> On Pro and Advanced you can send a photo of a meal, in the app or
+  by text message. We use the photo only to identify the foods in it, and we keep only the food
+  entries it produces (the same as if you had typed them), never the photo. On our servers the
+  photo is held in memory just long enough to be read: it is not saved to disk, a database or our
+  logs. Before it leaves our servers we strip its metadata, including any location data. It is
+  then sent once to our AI provider, Groq. By default Groq does not keep inference data, though its
+  policy allows it to temporarily log requests for up to 30 days to investigate abuse or outages.
+  For a photo sent by text message, we delete the carrier's copy (Twilio) as soon as we have read
+  it. Calorie numbers are estimates, not medical or diet advice.</p>
 
   <h2>SMS / Text Messaging</h2>
   <p>By opting in, you agree to receive recurring automated text messages from Pingr, including
@@ -88,8 +97,8 @@
 
   <h2>Data Sharing</h2>
   <p>We do not sell your personal information. We share data only with service providers that help
-  us operate — Twilio (SMS delivery), Fly.io (cloud hosting), Groq (AI language processing
-  that interprets your messages), RevenueCat (subscription management), and Cloudflare (website hosting and waitlist storage) — and only as needed to provide the service. <strong>SMS opt-in consent is never shared with anyone.</strong></p>
+  us operate — Twilio (SMS delivery), Fly.io (cloud hosting), Groq (AI processing
+  that interprets your messages and any meal photos you send), RevenueCat (subscription management), and Cloudflare (website hosting and waitlist storage) — and only as needed to provide the service. <strong>SMS opt-in consent is never shared with anyone.</strong></p>
 
   <h2>Data Retention &amp; Security</h2>
   <p>We keep your information for as long as your account is active. You can delete your account
