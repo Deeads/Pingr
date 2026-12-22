@@ -20,7 +20,7 @@
 </head>
 <body>
   <h1>Privacy Policy</h1>
-  <div class="updated">Pingr &middot; Last updated: December 20, 2026</div>
+  <div class="updated">Pingr &middot; Last updated: December 21, 2026</div>
 
   <p>This Privacy Policy explains how Pingr ("Pingr," "we," "us") collects, uses, and protects
   your information when you use our SMS reminder and tracking service and mobile application.
@@ -72,8 +72,14 @@
   entries it produces (the same as if you had typed them), never the photo. On our servers the
   photo is held in memory just long enough to be read: it is not saved to disk, a database or our
   logs. Before it leaves our servers we strip its metadata, including any location data. It is
-  then sent once to our AI provider, Groq. By default Groq does not keep inference data, though its
-  policy allows it to temporarily log requests for up to 30 days to investigate abuse or outages.
+  then sent once to OpenRouter, which passes it to Google's Gemini model to read. Only meal photos
+  from Pro and Advanced accounts go to Gemini; your text messages are not sent there. Under
+  OpenRouter's "Safety Retention" policy, OpenRouter or Google may store the photo and the response
+  only to detect, investigate and prevent abuse. They do not use it to train AI models, and we have
+  turned off every OpenRouter setting that would allow training or sharing. How long they keep it is
+  set by their policies, not by us. If that service is unavailable, the photo is instead sent once to
+  our backup AI provider, Groq. By default Groq does not keep inference data, though its policy
+  allows it to temporarily log requests for up to 30 days to investigate abuse or outages.
   For a photo sent by text message, the messaging provider that delivers it also holds a copy: when
   it arrives through Twilio, we delete Twilio's copy as soon as we have read it; when it arrives by
   iMessage through Sendblue, Sendblue keeps its copy for up to 30 days before it expires, and we
@@ -100,7 +106,8 @@
   <h2>Data Sharing</h2>
   <p>We do not sell your personal information. We share data only with service providers that help
   us operate — Twilio (SMS delivery), Sendblue (iMessage and text delivery), Fly.io (cloud hosting), Groq (AI processing
-  that interprets your messages and any meal photos you send), RevenueCat (subscription management), and Cloudflare (website hosting and waitlist storage) — and only as needed to provide the service. <strong>SMS opt-in consent is never shared with anyone.</strong></p>
+  that interprets your messages, and backup processing of meal photos), OpenRouter and Google (AI processing
+  of meal photos on Pro and Advanced; may be kept only for abuse prevention, never for training), RevenueCat (subscription management), and Cloudflare (website hosting and waitlist storage) — and only as needed to provide the service. <strong>SMS opt-in consent is never shared with anyone.</strong></p>
 
   <h2>Data Retention &amp; Security</h2>
   <p>We keep your information for as long as your account is active. You can delete your account
